@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Language Translator</title>
+
+<!-- MediaPipe -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", sans-serif;
+    color: white;
+}
+
+.app {
+    width: 760px;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+    animation: fadeIn 1s ease;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #00ffd5;
+}
+
+.camera-box {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+canvas {
+    width: 100%;
+    display: block;
+}
+
+#output {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 34px;
+    font-weight: bold;
+    color: #00ffd5;
+    min-height: 45px;
+    transition: transform 0.2s ease;
+}
+
+.tagline {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+    <h1>Sign Language Translator</h1>
+
+    <div class="camera-box">
+        <video id="video" autoplay playsinline style="display:none;"></video>
+        <canvas id="canvas" width="640" height="480"></canvas>
+    </div>
+
+    <div id="output">Detected Gesture will appear here</div>
+    <div class="tagline">Assistive AI for Inclusive Communication</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
